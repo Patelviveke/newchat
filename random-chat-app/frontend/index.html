@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Chat - Connect & Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💬 Random Chat</h1>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Disconnected</span>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-content">
+            <!-- Start Screen -->
+            <div id="startScreen" class="screen active">
+                <div class="start-content">
+                    <div class="icon-large">🌐</div>
+                    <h2>Connect with Random People</h2>
+                    <p>Chat with strangers from around the world. All chats are deleted after disconnection.</p>
+                    <div class="user-info-input">
+                        <input 
+                            type="text" 
+                            id="nicknameInput" 
+                            placeholder="Enter your nickname (optional)" 
+                            maxlength="20"
+                        >
+                    </div>
+                    <button id="startChatBtn" class="btn-primary">
+                        <span>🔍</span> Find Partner
+                    </button>
+                </div>
+            </div>
+
+            <!-- Waiting Screen -->
+            <div id="waitingScreen" class="screen">
+                <div class="waiting-content">
+                    <div class="spinner"></div>
+                    <h2>Looking for a partner...</h2>
+                    <p>Please wait while we connect you with someone</p>
+                    <div class="waiting-animation">
+                        <div class="dot-pulse"></div>
+                        <div class="dot-pulse"></div>
+                        <div class="dot-pulse"></div>
+                    </div>
+                    <button id="cancelSearchBtn" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Chat Screen -->
+            <div id="chatScreen" class="screen">
+                <div class="chat-header">
+                    <div class="partner-info">
+                        <span class="online-dot"></span>
+                        <span id="partnerName">Stranger</span>
+                    </div>
+                    <div class="chat-actions">
+                        <button id="skipBtn" class="btn-skip">
+                            <span>⏭️</span> Skip
+                        </button>
+                        <button id="endChatBtn" class="btn-end">
+                            <span>❌</span> End Chat
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="system-message">
+                        <span>🔒</span> Chat is private and will be deleted after disconnection
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <span>Partner is typing</span>
+                    <div class="typing-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input 
+                        type="text" 
+                        id="messageInput" 
+                        placeholder="Type your message..." 
+                        maxlength="500"
+                        autocomplete="off"
+                    >
+                    <button id="sendBtn" class="btn-send">
+                        <span>📤</span> Send
+                    </button>
+                </div>
+            </div>
+
+            <!-- Disconnected Screen -->
+            <div id="disconnectedScreen" class="screen">
+                <div class="disconnected-content">
+                    <div class="icon-large">👋</div>
+                    <h2>Chat Ended</h2>
+                    <p>The chat has been cleared and deleted</p>
+                    <button id="findNewBtn" class="btn-primary">
+                        <span>🔄</span> Find New Partner
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
